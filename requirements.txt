@@ -1,0 +1,1 @@
+proteus-automatic-api>=0.2.0

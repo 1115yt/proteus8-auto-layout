@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1372" height="884" viewBox="0 0 1372 884">
+<rect width="100%" height="100%" fill="#FAFBF7"/>
+<text x="16" y="24" font-family="Consolas,monospace" font-size="14" font-weight="bold" fill="#1E293B">Proteus 8 Zero-Overlap Auto-Layout Audit (Blue=Body, Purple=Terminal, Dashed=Auto Labels)</text>
+<rect x="481.2" y="268.2" width="331.2" height="271.2" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="646.8" y="407.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">U1</text>
+<rect x="346.8" y="177.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="376.8" y="185.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R1</text>
+<rect x="970.8" y="133.8" width="240.0" height="120.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1090.8" y="197.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">LCD1</text>
+<rect x="1066.8" y="589.8" width="180.0" height="156.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1156.8" y="671.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">U2</text>
+<rect x="202.8" y="157.8" width="108.0" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="256.8" y="185.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">U3</text>
+<rect x="202.8" y="285.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="232.8" y="293.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R2</text>
+<rect x="222.0" y="409.8" width="36.0" height="72.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="240.0" y="449.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">RV1</text>
+<rect x="195.6" y="573.0" width="62.4" height="28.8" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="226.8" y="591.4" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">S1</text>
+<rect x="195.6" y="669.0" width="62.4" height="28.8" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="226.8" y="687.4" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">S2</text>
+<rect x="394.8" y="637.8" width="55.2" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="422.4" y="665.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">LS1</text>
+<rect x="538.8" y="633.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="568.8" y="641.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R3</text>
+<rect x="543.6" y="685.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="562.8" y="713.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D1</text>
+<rect x="706.8" y="633.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="736.8" y="641.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R4</text>
+<rect x="711.6" y="685.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="730.8" y="713.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D2</text>
+<line x1="562.8" y1="673.8" x2="562.8" y2="685.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="730.8" y1="673.8" x2="730.8" y2="685.8" stroke="#15803D" stroke-width="1.5"/>
+<rect x="832.8" y="488.4" width="46.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="856.2" y="496.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">RST</text>
+<rect x="372.0" y="332.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="416.4" y="340.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BTN_MODE</text>
+<rect x="276.0" y="344.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="320.4" y="352.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BTN_TEST</text>
+<rect x="397.2" y="356.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="429.0" y="364.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">DS_DQ</text>
+<rect x="308.4" y="368.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="348.6" y="376.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_PWM</text>
+<rect x="212.4" y="380.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="252.6" y="388.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_IN1</text>
+<rect x="380.4" y="392.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="420.6" y="400.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_IN2</text>
+<rect x="832.8" y="308.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="868.8" y="316.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_RS</text>
+<rect x="916.8" y="320.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="948.6" y="328.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_E</text>
+<rect x="832.8" y="332.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="868.8" y="340.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D4</text>
+<rect x="916.8" y="344.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="952.8" y="352.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D5</text>
+<rect x="832.8" y="356.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="868.8" y="364.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D6</text>
+<rect x="916.8" y="368.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="952.8" y="376.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D7</text>
+<rect x="832.8" y="416.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="873.0" y="424.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">POT_ADC</text>
+<rect x="928.8" y="428.4" width="55.2" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="956.4" y="436.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BEEP</text>
+<rect x="832.8" y="440.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="873.0" y="448.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LED_RUN</text>
+<rect x="928.8" y="452.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="973.2" y="460.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LED_WARN</text>
+<rect x="353.4" y="95.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="370.8" y="120.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="400.8" y="212.4" width="46.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="424.2" y="220.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">RST</text>
+<rect x="977.4" y="273.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="994.8" y="299.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="989.4" y="383.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1006.8" y="408.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="1037.4" y="273.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1054.8" y="299.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1014.0" y="333.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1042.8" y="352.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_RS</text>
+<rect x="1042.2" y="381.0" width="49.2" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1066.8" y="400.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_E</text>
+<rect x="1110.0" y="285.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1138.8" y="304.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D4</text>
+<rect x="1122.0" y="333.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1150.8" y="352.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D5</text>
+<rect x="1134.0" y="381.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1162.8" y="400.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D6</text>
+<rect x="1146.0" y="429.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1174.8" y="448.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D7</text>
+<rect x="1153.2" y="527.4" width="43.2" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1174.8" y="552.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+12V</text>
+<rect x="1121.4" y="479.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1138.8" y="504.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="1133.4" y="765.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1150.8" y="791.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="956.4" y="644.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="996.6" y="652.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_PWM</text>
+<rect x="956.4" y="620.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="996.6" y="628.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_IN1</text>
+<rect x="860.4" y="632.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="900.6" y="640.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">FAN_IN2</text>
+<rect x="149.4" y="107.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="166.8" y="132.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="109.2" y="176.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="141.0" y="184.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">DS_DQ</text>
+<rect x="149.4" y="213.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="166.8" y="239.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="209.4" y="203.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="226.8" y="228.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="256.8" y="320.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="288.6" y="328.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">DS_DQ</text>
+<rect x="209.4" y="323.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="226.8" y="348.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="268.8" y="404.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="309.0" y="412.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">POT_ADC</text>
+<rect x="233.4" y="489.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="250.8" y="515.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="72.0" y="584.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="116.4" y="592.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BTN_MODE</text>
+<rect x="281.4" y="609.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="298.8" y="635.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="72.0" y="680.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="116.4" y="688.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BTN_TEST</text>
+<rect x="281.4" y="705.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="298.8" y="731.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="341.4" y="587.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="358.8" y="612.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="309.6" y="668.4" width="55.2" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="337.2" y="676.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">BEEP</text>
+<rect x="545.4" y="551.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="562.8" y="576.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="592.8" y="728.4" width="80.4" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="633.0" y="736.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LED_RUN</text>
+<rect x="713.4" y="551.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="730.8" y="576.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="760.8" y="728.4" width="88.8" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="805.2" y="736.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LED_WARN</text>
+<rect x="610.8" y="564.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="612.8" y="574.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">U1</text>
+<rect x="610.8" y="588.0" width="81.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="612.8" y="598.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">ATMEGA328P</text>
+<rect x="358.8" y="228.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="360.8" y="238.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R1</text>
+<rect x="358.8" y="252.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="360.8" y="262.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">10k</text>
+<rect x="1066.8" y="72.0" width="32.6" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1068.8" y="82.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">LCD1</text>
+<rect x="1066.8" y="96.0" width="49.0" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1068.8" y="106.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">LM016L</text>
+<rect x="1258.8" y="528.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1260.8" y="538.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">U2</text>
+<rect x="1258.8" y="552.0" width="40.8" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1260.8" y="562.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">L293D</text>
+<rect x="226.8" y="96.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="228.8" y="106.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">U3</text>
+<rect x="226.8" y="120.0" width="57.1" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="228.8" y="130.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">DS18B20</text>
+<rect x="286.8" y="264.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="288.8" y="274.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R2</text>
+<rect x="286.8" y="288.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="288.8" y="298.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">4.7k</text>
+<rect x="286.8" y="420.0" width="24.5" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="288.8" y="430.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">RV1</text>
+<rect x="286.8" y="444.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="288.8" y="454.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">10k</text>
+<rect x="274.8" y="516.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="276.8" y="526.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">S1</text>
+<rect x="274.8" y="540.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="276.8" y="550.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">MODE</text>
+<rect x="214.8" y="612.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="216.8" y="622.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">S2</text>
+<rect x="214.8" y="636.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="216.8" y="646.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">TEST</text>
+<rect x="478.8" y="636.0" width="24.5" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="480.8" y="646.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">LS1</text>
+<rect x="478.8" y="660.0" width="49.0" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="480.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">BUZZER</text>
+<rect x="622.8" y="612.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="624.8" y="622.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R3</text>
+<rect x="622.8" y="636.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="624.8" y="646.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="610.8" y="684.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="612.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D1</text>
+<rect x="610.8" y="708.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="612.8" y="718.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">RUN</text>
+<rect x="658.8" y="612.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="660.8" y="622.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R4</text>
+<rect x="658.8" y="636.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="660.8" y="646.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="778.8" y="684.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="780.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D2</text>
+<rect x="778.8" y="708.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="780.8" y="718.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">WARN</text>
+</svg>

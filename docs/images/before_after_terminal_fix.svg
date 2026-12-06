@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E5E7EB" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="880" height="310" fill="#FAFBF7"/>
+  <rect x="20" y="50" width="400" height="240" rx="8" fill="url(#grid)" stroke="#EF4444" stroke-width="2"/>
+  <rect x="460" y="50" width="400" height="240" rx="8" fill="url(#grid)" stroke="#16A34A" stroke-width="2"/>
+
+  <!-- Titles -->
+  <text x="440" y="30" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1E293B">
+    Proteus 8 Programmatic Schematic: Before vs. After (proteus8-auto-layout)
+  </text>
+  <rect x="20" y="50" width="400" height="30" rx="6" fill="#FEE2E2"/>
+  <text x="220" y="70" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="bold" fill="#B91C1C">
+    Before: Default proteus-automatic-api
+  </text>
+  <rect x="460" y="50" width="400" height="30" rx="6" fill="#DCFCE7"/>
+  <text x="660" y="70" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="bold" fill="#15803D">
+    After: Zero-Overlap Engine (Collisions = 0)
+  </text>
+
+  <!-- BEFORE side -->
+  <!-- IC body -->
+  <rect x="300" y="105" width="95" height="150" fill="#FDE68A" fill-opacity="0.55" stroke="#991B1B" stroke-width="2"/>
+  <text x="315" y="122" font-family="Consolas,monospace" font-size="12" font-weight="bold" fill="#1E293B">U1</text>
+  <text x="292" y="136" font-family="Consolas,monospace" font-size="11" fill="#1E293B">ATMEGA328P</text>
+  <!-- Wires + overlapping circles/text -->
+  <line x1="170" y1="150" x2="300" y2="150" stroke="#166534" stroke-width="2"/>
+  <circle cx="170" cy="150" r="6" fill="#FAFBF7" stroke="#166534" stroke-width="2"/>
+  <text x="148" y="154" font-family="Consolas,monospace" font-size="12" fill="#DC2626" font-weight="bold">ADC_CURR</text>
+
+  <line x1="170" y1="180" x2="300" y2="180" stroke="#166534" stroke-width="2"/>
+  <circle cx="170" cy="180" r="6" fill="#FAFBF7" stroke="#166534" stroke-width="2"/>
+  <text x="148" y="184" font-family="Consolas,monospace" font-size="12" fill="#DC2626" font-weight="bold">MOTOR_IN1</text>
+
+  <!-- Wire piercing body -->
+  <line x1="345" y1="275" x2="345" y2="92" stroke="#166534" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="330" y="90" font-family="Consolas,monospace" font-size="10" fill="#DC2626">+5V (pierces U1!)</text>
+
+  <!-- Annotations BEFORE -->
+  <text x="40" y="220" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#991B1B">• Left-aligned label grows through circle &amp; wire</text>
+  <text x="40" y="240" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#991B1B">• Component Ref/Val overlaps IC border</text>
+  <text x="40" y="260" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#991B1B">• Stub wires pierce neighboring IC bodies</text>
+
+  <!-- AFTER side -->
+  <!-- IC body -->
+  <rect x="740" y="125" width="95" height="130" fill="#FDE68A" fill-opacity="0.55" stroke="#991B1B" stroke-width="2"/>
+  <text x="787" y="102" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="bold" fill="#0F766E">U1</text>
+  <text x="787" y="117" text-anchor="middle" font-family="Consolas,monospace" font-size="11" fill="#0F766E">ATMEGA328P</text>
+
+  <!-- Clean outward-aligned labels -->
+  <line x1="650" y1="150" x2="740" y2="150" stroke="#166534" stroke-width="2"/>
+  <circle cx="650" cy="150" r="6" fill="#FAFBF7" stroke="#166534" stroke-width="2"/>
+  <text x="636" y="154" text-anchor="end" font-family="Consolas,monospace" font-size="12" fill="#15803D" font-weight="bold">ADC_CURR</text>
+
+  <line x1="590" y1="180" x2="740" y2="180" stroke="#166534" stroke-width="2"/>
+  <circle cx="590" cy="180" r="6" fill="#FAFBF7" stroke="#166534" stroke-width="2"/>
+  <text x="576" y="184" text-anchor="end" font-family="Consolas,monospace" font-size="12" fill="#15803D" font-weight="bold">MOTOR_IN1</text>
+
+  <!-- Annotations AFTER -->
+  <text x="480" y="220" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#166534">• Text ends cleanly outside circle &amp; wire</text>
+  <text x="480" y="240" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#166534">• Exact .DSN bbox places Ref/Val on clear side</text>
+  <text x="480" y="260" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#166534">• Hard wire-piercing guard + 4-way 0-collision audit</text>
+</svg>
