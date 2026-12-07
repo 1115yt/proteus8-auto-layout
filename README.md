@@ -2,6 +2,8 @@
 
 **基于 `proteus-automatic-api` 与 `.DSN` 二进制几何解析的 Proteus 8（`.pdsprj`）零重叠原理图自动生成引擎。**
 
+> **推荐结合 AI 编程助手（如 Antigravity、Cursor、Claude Code、Codex 等）使用**：无需手写繁琐坐标，只需把本项目提供给 AI 并描述你的电路需求（或直接把单片机代码/引脚表交给 AI），即可让 AI 调用本引擎**一键生成布局整洁、零重叠、可直接打开运行的 Proteus 8 仿真文件（`.pdsprj`）**，并通过内置的碰撞审计与 SVG 预览自动验错。
+
 ### 我们通过什么来生图？
 本项目**不依赖模拟鼠标点击或 UI 自动化**，而是基于 Python 库 `proteus-automatic-api`，**直接读取本地 Proteus 8 器件库（`DATA/LIBRARY`）并以底层二进制方式读写 `.pdsprj` 工程内的 `.DSN` 原理图结构**——通过纯 Python 脚本一键完成器件导入、隐藏电源网绑定、网络标号/直连布线与属性配置，直接产出可在 Proteus 8.13 中打开并运行的原生原理图文件。
 
@@ -70,9 +72,29 @@ proteus8-auto-layout/
 
 ---
 
+## 结合 AI 一键生成仿真文件（推荐工作流）
+
+本项目最适合作为 **AI 的底层画图引擎** 使用——把原本容易画乱的坐标排版、网络标号防压线、芯片防遮挡全部封装成 Python 接口，让 AI 专注于电路连接关系：
+
+1. **安装本项目**（推荐直接下载 [Releases](https://github.com/1115yt/proteus8-auto-layout/releases) 中的 `.whl` 包或克隆本仓库）：
+   ```bash
+   pip install proteus8_auto_layout-1.0.0-py3-none-any.whl
+   ```
+2. **向 AI 下达需求**（可附上你的单片机引脚定义或固件代码），示例提示词：
+   > 请使用 `proteus_clean_layout`（参考 `examples/` 中的写法），帮我一键生成一个 Proteus 8 仿真原理图 `.pdsprj`：主控用 STM32F103C8 / ATmega328P，外接 DS18B20 温度传感器、LM016L 液晶屏、L293D 电机驱动和 3 个按键，要求运行 `audit_overlaps()` 确保 `Collisions == 0`，并导出 `_audit.svg` 给我预览。
+3. **自动出图与验错**：AI 生成并运行脚本后，会自动校验 4 维几何碰撞数是否为 `0`，确认无误即可直接用 Proteus 8 打开生成的 `.pdsprj` 进行仿真。
+
+---
+
 ## 快速开始
 
-### 1. 安装依赖
+### 1. 安装
+方式 A（推荐）：从 [Releases](https://github.com/1115yt/proteus8-auto-layout/releases) 下载 `.whl` 安装包后执行：
+```bash
+pip install proteus8_auto_layout-1.0.0-py3-none-any.whl
+```
+
+方式 B：克隆仓库并安装依赖：
 ```bash
 pip install -r requirements.txt
 ```
