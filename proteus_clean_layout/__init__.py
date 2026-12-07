@@ -11,7 +11,10 @@ from .engine import (
     render_audit_svg,
 )
 
+__version__ = "1.0.0"
+
 __all__ = [
+    "__version__",
     "G",
     "CHAR_W_G",
     "find_proteus_paths",

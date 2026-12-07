@@ -7,3 +7,6 @@ Project Backups/
 *.pdsbak
 *.DBK
 .DS_Store
+dist/
+build/
+*.egg-info/
