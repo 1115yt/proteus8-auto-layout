@@ -10,14 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from proteus_automatic_api import Circuit
+
 from proteus_clean_layout import (
     G,
+    add_clean_terminal,
+    audit_overlaps,
+    auto_place_all_labels,
+    component_world_bbox,
     find_proteus_paths,
     patch_proteus_api,
-    component_world_bbox,
-    add_clean_terminal,
-    auto_place_all_labels,
-    audit_overlaps,
     render_audit_svg,
 )
 
@@ -68,14 +69,14 @@ def main():
 
     # Bottom-Right: North-South (D1..D3) & East-West (D4..D6) Traffic Lights in one clean row
     ns_leds = [
-        ("R1", "D1", "LED-RED",    "NS_R", 20 * G, -11 * G),
-        ("R2", "D2", "LED-YELLOW", "NS_Y", 30 * G, -11 * G),
-        ("R3", "D3", "LED-GREEN",  "NS_G", 40 * G, -11 * G),
+        ("R1", "D1", "LED-RED",    "NS_R", 24 * G, -11 * G),
+        ("R2", "D2", "LED-YELLOW", "NS_Y", 34 * G, -11 * G),
+        ("R3", "D3", "LED-GREEN",  "NS_G", 44 * G, -11 * G),
     ]
     ew_leds = [
-        ("R4", "D4", "LED-RED",    "EW_R", 52 * G, -11 * G),
-        ("R5", "D5", "LED-YELLOW", "EW_Y", 62 * G, -11 * G),
-        ("R6", "D6", "LED-GREEN",  "EW_G", 72 * G, -11 * G),
+        ("R4", "D4", "LED-RED",    "EW_R", 54 * G, -11 * G),
+        ("R5", "D5", "LED-YELLOW", "EW_Y", 64 * G, -11 * G),
+        ("R6", "D6", "LED-GREEN",  "EW_G", 74 * G, -11 * G),
     ]
     for rref, dref, dev, val, x, y in ns_leds + ew_leds:
         c.add("RES", rref, "330", x, y + 3 * G)

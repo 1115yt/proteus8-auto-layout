@@ -10,3 +10,6 @@ Project Backups/
 dist/
 build/
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
+examples/output/

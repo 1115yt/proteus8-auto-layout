@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1675" height="848" viewBox="0 0 1675 848">
+<svg xmlns="http://www.w3.org/2000/svg" width="1699" height="848" viewBox="0 0 1699 848">
 <rect width="100%" height="100%" fill="#FAFBF7"/>
-<text x="16" y="24" font-family="Consolas,monospace" font-size="14" font-weight="bold" fill="#1E293B">Proteus 8 Zero-Overlap Auto-Layout Audit (Blue=Body, Purple=Terminal, Dashed=Auto Labels)</text>
+<text x="16" y="24" font-family="Consolas,monospace" font-size="14" font-weight="bold" fill="#1E293B">Proteus 8 Clean-Label Audit (Blue=Body, Green=Wires+Stubs, Purple=Terminal, Dashed=Auto Labels)</text>
 <rect x="514.8" y="313.8" width="228.0" height="324.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
 <text x="628.8" y="479.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">U1</text>
 <rect x="346.8" y="261.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
@@ -15,36 +15,96 @@
 <text x="398.4" y="701.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">LS1</text>
 <rect x="970.8" y="133.8" width="240.0" height="120.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
 <text x="1090.8" y="197.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">LCD1</text>
-<rect x="874.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="904.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R1</text>
-<rect x="879.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="898.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D1</text>
-<rect x="994.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1024.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R2</text>
-<rect x="999.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1018.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D2</text>
-<rect x="1114.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1144.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R3</text>
-<rect x="1119.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1138.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D3</text>
-<rect x="1258.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1288.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R4</text>
-<rect x="1263.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1282.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D4</text>
-<rect x="1378.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1408.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R5</text>
-<rect x="1383.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1402.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D5</text>
-<rect x="1498.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1528.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R6</text>
-<rect x="1503.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-<text x="1522.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D6</text>
-<line x1="898.8" y1="637.8" x2="898.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
-<line x1="1018.8" y1="637.8" x2="1018.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
-<line x1="1138.8" y1="637.8" x2="1138.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
-<line x1="1282.8" y1="637.8" x2="1282.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
-<line x1="1402.8" y1="637.8" x2="1402.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
-<line x1="1522.8" y1="637.8" x2="1522.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<rect x="922.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="952.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R1</text>
+<rect x="927.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="946.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D1</text>
+<rect x="1042.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1072.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R2</text>
+<rect x="1047.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1066.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D2</text>
+<rect x="1162.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1192.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R3</text>
+<rect x="1167.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1186.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D3</text>
+<rect x="1282.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1312.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R4</text>
+<rect x="1287.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1306.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D4</text>
+<rect x="1402.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1432.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R5</text>
+<rect x="1407.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1426.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D5</text>
+<rect x="1522.8" y="597.0" width="60.0" height="9.6" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1552.8" y="605.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">R6</text>
+<rect x="1527.6" y="661.8" width="38.4" height="48.0" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1546.8" y="689.8" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">D6</text>
+<line x1="946.8" y1="637.8" x2="946.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="1066.8" y1="637.8" x2="1066.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="1186.8" y1="637.8" x2="1186.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="1306.8" y1="637.8" x2="1306.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="1426.8" y1="637.8" x2="1426.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="1546.8" y1="637.8" x2="1546.8" y2="661.8" stroke="#15803D" stroke-width="1.5"/>
+<line x1="514.8" y1="361.8" x2="478.8" y2="361.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="514.8" y1="373.8" x2="394.8" y2="373.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="514.8" y1="385.8" x2="478.8" y2="385.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="514.8" y1="445.8" x2="478.8" y2="445.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="514.8" y1="493.8" x2="478.8" y2="493.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="325.8" x2="778.8" y2="325.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="337.8" x2="862.8" y2="337.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="349.8" x2="778.8" y2="349.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="361.8" x2="862.8" y2="361.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="373.8" x2="778.8" y2="373.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="385.8" x2="862.8" y2="385.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="433.8" x2="778.8" y2="433.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="445.8" x2="862.8" y2="445.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="457.8" x2="778.8" y2="457.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="541.8" x2="778.8" y2="541.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="553.8" x2="862.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="742.8" y1="565.8" x2="778.8" y2="565.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="370.8" y1="241.8" x2="370.8" y2="217.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="370.8" y1="301.8" x2="406.8" y2="301.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="196.8" y1="385.8" x2="154.8" y2="385.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="385.8" x2="256.8" y2="409.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="409.8" x2="298.8" y2="409.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="196.8" y1="505.8" x2="154.8" y2="505.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="505.8" x2="256.8" y2="529.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="529.8" x2="298.8" y2="529.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="196.8" y1="625.8" x2="154.8" y2="625.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="625.8" x2="256.8" y2="649.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="256.8" y1="649.8" x2="298.8" y2="649.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="370.8" y1="685.8" x2="334.8" y2="685.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="370.8" y1="709.8" x2="334.8" y2="709.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="994.8" y1="253.8" x2="994.8" y2="277.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="994.8" y1="277.8" x2="946.8" y2="277.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1006.8" y1="253.8" x2="1006.8" y2="277.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1006.8" y1="277.8" x2="1234.8" y2="277.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1054.8" y1="253.8" x2="1054.8" y2="289.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1054.8" y1="289.8" x2="1282.8" y2="289.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1042.8" y1="253.8" x2="1042.8" y2="337.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1042.8" y1="337.8" x2="1330.8" y2="337.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1066.8" y1="253.8" x2="1066.8" y2="349.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1066.8" y1="349.8" x2="1234.8" y2="349.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1138.8" y1="253.8" x2="1138.8" y2="361.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1138.8" y1="361.8" x2="1306.8" y2="361.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1150.8" y1="253.8" x2="1150.8" y2="385.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1150.8" y1="385.8" x2="1234.8" y2="385.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1162.8" y1="253.8" x2="1162.8" y2="397.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1162.8" y1="397.8" x2="1330.8" y2="397.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1174.8" y1="253.8" x2="1174.8" y2="409.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1174.8" y1="409.8" x2="1234.8" y2="409.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="946.8" y1="577.8" x2="946.8" y2="529.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="946.8" y1="709.8" x2="946.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1066.8" y1="577.8" x2="1066.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1066.8" y1="709.8" x2="1066.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1186.8" y1="577.8" x2="1186.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1186.8" y1="709.8" x2="1186.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1306.8" y1="577.8" x2="1306.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1306.8" y1="709.8" x2="1306.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1426.8" y1="577.8" x2="1426.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1426.8" y1="709.8" x2="1426.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1546.8" y1="577.8" x2="1546.8" y2="553.8" stroke="#16A34A" stroke-width="1.3"/>
+<line x1="1546.8" y1="709.8" x2="1546.8" y2="733.8" stroke="#16A34A" stroke-width="1.3"/>
 <rect x="412.8" y="356.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
 <text x="448.8" y="364.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">PED_NS</text>
 <rect x="328.8" y="368.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
@@ -99,48 +159,48 @@
 <text x="334.8" y="672.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
 <rect x="277.2" y="704.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
 <text x="309.0" y="712.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">CHIME</text>
-<rect x="977.4" y="273.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="994.8" y="299.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="989.4" y="335.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1006.8" y="360.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
-<rect x="1037.4" y="273.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1054.8" y="299.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="1014.0" y="393.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1042.8" y="412.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_RS</text>
-<rect x="1042.2" y="441.0" width="49.2" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1066.8" y="460.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_E</text>
-<rect x="1110.0" y="297.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1138.8" y="316.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D4</text>
-<rect x="1122.0" y="345.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1150.8" y="364.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D5</text>
-<rect x="1134.0" y="393.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1162.8" y="412.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D6</text>
-<rect x="1146.0" y="441.0" width="57.6" height="32.4" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1174.8" y="460.2" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D7</text>
-<rect x="870.0" y="503.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="898.8" y="522.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_RED</text>
-<rect x="881.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="898.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="990.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1018.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_YEL</text>
-<rect x="1001.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1018.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="1110.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1138.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_GRN</text>
-<rect x="1121.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1138.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="1254.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1282.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_RED</text>
-<rect x="1265.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1282.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="1374.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1402.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_YEL</text>
-<rect x="1385.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1402.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
-<rect x="1494.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1522.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_GRN</text>
-<rect x="1505.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
-<text x="1522.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="929.4" y="273.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="946.8" y="299.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1217.4" y="239.4" width="34.8" height="43.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1234.8" y="264.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">+5V</text>
+<rect x="1265.4" y="285.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1282.8" y="311.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1324.8" y="332.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1360.8" y="340.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_RS</text>
+<rect x="1228.8" y="344.4" width="63.6" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1260.6" y="352.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_E</text>
+<rect x="1300.8" y="356.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1336.8" y="364.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D4</text>
+<rect x="1228.8" y="380.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1264.8" y="388.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D5</text>
+<rect x="1324.8" y="392.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1360.8" y="400.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D6</text>
+<rect x="1228.8" y="404.4" width="72.0" height="10.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1264.8" y="412.8" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">LCD_D7</text>
+<rect x="918.0" y="503.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="946.8" y="522.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_RED</text>
+<rect x="929.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="946.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1038.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1066.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_YEL</text>
+<rect x="1049.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1066.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1158.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1186.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">NS_GRN</text>
+<rect x="1169.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1186.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1278.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1306.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_RED</text>
+<rect x="1289.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1306.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1398.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1426.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_YEL</text>
+<rect x="1409.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1426.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
+<rect x="1518.0" y="527.4" width="57.6" height="31.2" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1546.8" y="546.0" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">EW_GRN</text>
+<rect x="1529.4" y="729.0" width="34.8" height="46.8" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1"/>
+<text x="1546.8" y="755.4" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#5B21B6">GND</text>
 <rect x="586.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
 <text x="588.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">U1</text>
 <rect x="586.8" y="684.0" width="81.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
@@ -169,52 +229,52 @@
 <text x="1068.8" y="82.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">LCD1</text>
 <rect x="1066.8" y="96.0" width="49.0" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
 <text x="1068.8" y="106.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">LM016L</text>
-<rect x="826.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="828.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R1</text>
-<rect x="826.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="828.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="946.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="948.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D1</text>
-<rect x="946.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="948.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_R</text>
-<rect x="946.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="948.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R2</text>
-<rect x="946.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="948.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="1066.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1068.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D2</text>
-<rect x="1066.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1068.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_Y</text>
-<rect x="1066.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1068.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R3</text>
-<rect x="1066.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1068.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="1186.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1188.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D3</text>
-<rect x="1186.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1188.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_G</text>
-<rect x="1210.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1212.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R4</text>
-<rect x="1210.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1212.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="1330.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1332.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D4</text>
-<rect x="1330.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1332.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_R</text>
-<rect x="1330.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1332.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R5</text>
-<rect x="1330.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1332.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="1450.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1452.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D5</text>
-<rect x="1450.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1452.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_Y</text>
-<rect x="1450.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1452.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R6</text>
-<rect x="1450.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1452.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
-<rect x="1570.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1572.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D6</text>
-<rect x="1570.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
-<text x="1572.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_G</text>
+<rect x="874.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="876.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R1</text>
+<rect x="874.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="876.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="994.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="996.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D1</text>
+<rect x="994.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="996.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_R</text>
+<rect x="994.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="996.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R2</text>
+<rect x="994.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="996.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="1114.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1116.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D2</text>
+<rect x="1114.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1116.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_Y</text>
+<rect x="1114.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1116.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R3</text>
+<rect x="1114.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1116.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="1234.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1236.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D3</text>
+<rect x="1234.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1236.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">NS_G</text>
+<rect x="1234.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1236.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R4</text>
+<rect x="1234.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1236.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="1354.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1356.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D4</text>
+<rect x="1354.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1356.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_R</text>
+<rect x="1354.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1356.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R5</text>
+<rect x="1354.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1356.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="1474.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1476.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D5</text>
+<rect x="1474.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1476.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_Y</text>
+<rect x="1474.8" y="576.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1476.8" y="586.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">R6</text>
+<rect x="1474.8" y="600.0" width="24.5" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1476.8" y="610.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">330</text>
+<rect x="1594.8" y="660.0" width="16.3" height="15.6" fill="none" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1596.8" y="670.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#EA580C">D6</text>
+<rect x="1594.8" y="684.0" width="32.6" height="15.6" fill="none" stroke="#0D9488" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="1596.8" y="694.8" font-family="Consolas,monospace" font-size="9" font-weight="bold" fill="#0D9488">EW_G</text>
 </svg>

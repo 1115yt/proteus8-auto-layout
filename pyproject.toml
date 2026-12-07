@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proteus8-auto-layout"
-version = "1.0.0"
-description = "Zero-overlap programmatic schematic layout & label placement engine for Proteus 8 (.pdsprj), built for AI-assisted one-click simulation generation."
+version = "1.1.0"
+description = "Clean terminal stub routing, label placement, and 7-way overlap audit engine for Proteus 8 (.pdsprj)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 authors = [
     {name = "1115yt", email = "1115yt@users.noreply.github.com"},
 ]
-keywords = ["proteus", "proteus8", "pdsprj", "schematic", "eda", "auto-layout", "ai"]
+keywords = ["proteus", "proteus8", "pdsprj", "schematic", "eda", "auto-label", "ai"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
 ]
 dependencies = [
-    "proteus-automatic-api>=0.2.0",
+    "proteus-automatic-api==0.2.0",
 ]
 
 [project.urls]
@@ -32,3 +32,9 @@ Issues = "https://github.com/1115yt/proteus8-auto-layout/issues"
 
 [tool.setuptools.packages.find]
 include = ["proteus_clean_layout*"]
+
+[tool.ruff]
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

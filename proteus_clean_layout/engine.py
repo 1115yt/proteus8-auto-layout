@@ -1,25 +1,32 @@
 """
-Proteus 8 Zero-Overlap Schematic Auto-Layout & Label Placement Engine
-=====================================================================
+Proteus 8 Clean Terminal, Label Placement & Overlap Audit Engine
+================================================================
 Solves text-component, text-wire, and wire-piercing overlaps when generating
 Proteus 8 (.pdsprj) schematics programmatically via `proteus-automatic-api`.
 
 Core features:
 1. Exact binary geometry extraction from Proteus .DSN symbol records
    (handles non-centered origins such as STM32F103C8, ATMEGA328P, L298, DS18B20).
-2. Smart terminal label alignment patch for `net_objects.terminal_record()` so
-   left/right/top/bottom net labels and upright power/ground symbols never overlap
-   their own circle or connecting wire.
+2. Safe, capability-checked compatibility & directional terminal-label alignment
+   patch for `proteus-automatic-api==0.2.0` (allowlisted Proteus 8.x FILEVER
+   800-859, never silently swallowing incompatible formats).
 3. Anti-wire-piercing terminal placement (`add_clean_terminal`) with compact
    staggering based on true Proteus Default Font metrics (~0.9G height).
 4. Obstacle-aware component label solver (`auto_place_all_labels`) with title-block
-   clearance and 4-way geometric collision auditing (`audit_overlaps`).
-5. Zero-dependency SVG bounding-box audit renderer (`render_audit_svg`).
+   clearance and 7-way geometric collision auditing (`audit_overlaps`):
+   label-obstacle, label-label, terminal-terminal, terminal-body,
+   terminal-other-wire, body-body, and optional sheet-boundary checks.
+5. Zero-dependency, XML-escaped SVG audit renderer (`render_audit_svg`) drawing
+   bodies, connections, terminal stub wires, terminals, and auto-placed labels.
 """
 
+import html
+import inspect
 import math
 import os
+import string
 import struct
+from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -30,8 +37,32 @@ from proteus_automatic_api import Circuit
 
 G = 254000       # 1 Proteus grid = 100 mil = 2.54 mm
 CHAR_W_G = 0.68  # Conservative width per ASCII char in Proteus Default Font (grids)
+SUPPORTED_FILEVERS = range(800, 860)  # Verified Proteus 8.x .pdsprj FILEVER range
+_MAX_TRACKED_CIRCUITS = 64
 _API_PATCHED = False
-_STUB_WIRES_BY_LIST: Dict[int, List[tuple]] = {}
+_STUB_WIRES_BY_LIST: "OrderedDict[int, List[tuple]]" = OrderedDict()
+
+
+def _check_upstream_capabilities() -> None:
+    """Verify required private hooks exist on installed proteus-automatic-api."""
+    missing = []
+    if not hasattr(component_codec, "_need"):
+        missing.append("component_codec._need")
+    if not hasattr(component_codec, "symbol_pins"):
+        missing.append("component_codec.symbol_pins")
+    else:
+        g = component_codec.symbol_pins.__globals__
+        if "_definitions" not in g or "_u32" not in g:
+            missing.append("component_codec.symbol_pins internals (_definitions/_u32)")
+    if not hasattr(device_library, "Library") or not hasattr(device_library.Library, "get"):
+        missing.append("device_library.Library.get")
+    if not hasattr(net_objects, "terminal_record") or not hasattr(net_objects, "TERMINALS"):
+        missing.append("net_objects.terminal_record / TERMINALS")
+    if missing:
+        raise RuntimeError(
+            "Installed proteus-automatic-api is incompatible with proteus_clean_layout "
+            f"(expected proteus-automatic-api==0.2.0). Missing hooks: {', '.join(missing)}"
+        )
 
 
 # =============================================================================
@@ -42,17 +73,20 @@ def find_proteus_paths(
     template_prj: Optional[Path] = None,
 ) -> Tuple[Path, Path]:
     """Locate Proteus 8 LIBRARY folder and a clean starter .pdsprj template.
-    Supports both official Windows ProgramData installs and portable DATA/ installs,
-    as well as env vars PROTEUS_DIR / PROTEUS_LIB_DIR / PROTEUS_TEMPLATE_PRJ."""
+    Supports official Windows ProgramData installs, portable DATA/ installs across
+    all mounted drives, and PROTEUS_DIR / PROTEUS_LIB_DIR / PROTEUS_TEMPLATE_PRJ."""
     env_root = os.environ.get("PROTEUS_DIR")
-    roots = [
+    roots: List[Optional[Path]] = [
         Path(env_root) if env_root else None,
         Path(r"C:\ProgramData\Labcenter Electronics\Proteus 8 Professional"),
         Path(r"C:\Program Files (x86)\Labcenter Electronics\Proteus 8 Professional"),
         Path(r"C:\Program Files\Labcenter Electronics\Proteus 8 Professional"),
-        Path(r"D:\Proteus 8 Professional"),
-        Path(r"E:\Proteus 8 Professional"),
     ]
+    for drive in string.ascii_uppercase:
+        drive_root = Path(f"{drive}:\\")
+        if drive_root.is_dir():
+            roots.append(drive_root / "Proteus 8 Professional")
+            roots.append(drive_root / "Labcenter Electronics" / "Proteus 8 Professional")
 
     if lib_dir is None:
         env_lib = os.environ.get("PROTEUS_LIB_DIR")
@@ -101,19 +135,41 @@ def find_proteus_paths(
 
 
 def patch_proteus_api(lib_dir: Path) -> None:
-    """Apply Proteus 8.13 compatibility & directional terminal-label alignment patches.
+    """Apply Proteus 8.x compatibility & directional terminal-label alignment patches.
     Idempotent: safe to call multiple times in the same Python process."""
     global _API_PATCHED
+    _check_upstream_capabilities()
     device_library.Library.__init__.__defaults__ = (lib_dir,)
     if _API_PATCHED:
         return
     _API_PATCHED = True
 
-    # 1) Allow Proteus 8.13 FILEVER 840/847 device libraries
+    # 1) Explicitly allowlist verified Proteus 8.x FILEVER range (800-859)
+    #    instead of blindly swallowing format validation errors.
     orig_need = component_codec._need
-    component_codec._need = (
-        lambda cond, msg: None if "FILEVER 840/847" in msg else orig_need(cond, msg)
-    )
+
+    def patched_need(cond, msg):
+        if cond:
+            return None
+        if "FILEVER 840/847" in msg:
+            frame = inspect.currentframe()
+            try:
+                caller = frame.f_back if frame else None
+                meta = caller.f_locals.get("metadata") if caller else None
+                ts = meta.find("TIMESTAMP") if meta is not None else None
+                fv_str = ts.get("FILEVER") if ts is not None else None
+                if fv_str is not None and fv_str.isdigit() and int(fv_str) in SUPPORTED_FILEVERS:
+                    return None
+                return orig_need(
+                    False,
+                    f"{msg} (got FILEVER={fv_str!r}, outside supported Proteus 8.x range "
+                    f"{SUPPORTED_FILEVERS.start}-{SUPPORTED_FILEVERS.stop - 1})",
+                )
+            finally:
+                del frame
+        return orig_need(cond, msg)
+
+    component_codec._need = patched_need
 
     # 2) Normalize trailing-brace pinout lines (e.g. 'PIN "BOOT0" = 44}')
     orig_get = device_library.Library.get
@@ -292,6 +348,17 @@ def text_bbox(anchor_x, anchor_y, text: str, halign="left", char_w=CHAR_W_G, cha
     return (anchor_x, anchor_y - 0.15, anchor_x + w, anchor_y + char_h)
 
 
+def _stub_wire_segments(p_xy, t_xy):
+    """Return 1 or 2 orthogonal grid segments connecting pin `p_xy` to terminal `t_xy`."""
+    px, py = p_xy
+    tx, ty = t_xy
+    if abs(px - tx) < 1e-6 or abs(py - ty) < 1e-6:
+        return [(p_xy, t_xy)]
+    # Orthogonal L-bend (vertical-first, matching Proteus vertical pin fan-out)
+    knee = (px, ty)
+    return [(p_xy, knee), (knee, t_xy)]
+
+
 def terminal_bbox(term: dict, pin_pos_g=None):
     pos = term.get("position")
     if pos is not None:
@@ -310,7 +377,20 @@ def terminal_bbox(term: dict, pin_pos_g=None):
     if kind == "ground":
         return (tx - w / 2.0 - 0.4, ty - 3.5, tx + w / 2.0 + 0.4, ty + 0.4)
 
-    # Default net label terminal (true Proteus font height ~0.9G)
+    # Default net label terminal (true Proteus font height ~0.9G).
+    # Prefer explicit rotation when present (matches patched_terminal_record 1:1).
+    raw_rot = term.get("rotation")
+    if raw_rot is not None:
+        rot = (raw_rot // 10) % 360 if raw_rot in (900, 1800, 2700) else raw_rot % 360
+        if rot == 0:    # wire exits RIGHT -> text extends LEFT
+            return (tx - w - 1.3, ty - 0.45, tx + 0.5, ty + 0.45)
+        if rot == 180:  # wire exits LEFT -> text extends RIGHT
+            return (tx - 0.5, ty - 0.45, tx + w + 1.3, ty + 0.45)
+        if rot == 90:   # wire exits UP -> text centered BELOW
+            return (tx - w / 2.0 - 0.3, ty - 2.3, tx + w / 2.0 + 0.3, ty + 0.4)
+        if rot == 270:  # wire exits DOWN -> text centered ABOVE
+            return (tx - w / 2.0 - 0.3, ty - 0.4, tx + w / 2.0 + 0.3, ty + 2.2)
+
     if pin_pos_g is not None:
         px, py = pin_pos_g
         if tx < px - 0.1:
@@ -344,8 +424,9 @@ def add_clean_terminal(
     - Hard guard preventing stub wires from piercing other component bodies;
     - Compact auto-staggering avoiding existing terminals and wires."""
     ref, pname = pin_ref.split(".", 1)
+    comp_pins = c.pins(ref)
     pin_xy = None
-    for p in c.pins(ref):
+    for p in comp_pins:
         if p["name"] == pname:
             pin_xy = (p["position"][0] / G, p["position"][1] / G)
             break
@@ -366,6 +447,14 @@ def add_clean_terminal(
         dists.sort(key=lambda t: t[0])
         dx, dy = dists[0][1]
 
+    # Detect dense vertical pin rows (e.g., 1G-spaced LCD bottom pins) where a
+    # centered label straight below one pin would block adjacent pins' vertical drops.
+    dense_vertical_row = dx == 0 and any(
+        0.1 < abs(p["position"][0] / G - px) <= 2.5
+        and abs(p["position"][1] / G - py) < 0.5
+        for p in comp_pins
+    )
+
     if kind in ("power", "ground"):
         term_rot = 0
     else:
@@ -375,55 +464,118 @@ def add_clean_terminal(
     list_key = id(placed_terms)
     if len(placed_terms) == 0 or list_key not in _STUB_WIRES_BY_LIST:
         _STUB_WIRES_BY_LIST[list_key] = []
+    _STUB_WIRES_BY_LIST.move_to_end(list_key)
+    while len(_STUB_WIRES_BY_LIST) > _MAX_TRACKED_CIRCUITS:
+        _STUB_WIRES_BY_LIST.popitem(last=False)
     stub_wires = _STUB_WIRES_BY_LIST[list_key]
 
     chosen_pos = None
     chosen_box = None
+    chosen_rot = term_rot
+    chosen_segs = None
     fallback_pos = None
     fallback_box = None
+    fallback_rot = term_rot
+    fallback_segs = None
 
-    for step in range(min_stub, max_stub, 1):
-        tx = round(px + dx * step)
-        ty = round(py + dy * step)
-        if kind == "power" and dy == 0:
-            ty = round(py + 2)
-        if kind == "ground" and dy == 0:
-            ty = round(py - 2)
-
-        cand_term = {"kind": kind, "name": name, "position": (int(tx * G), int(ty * G))}
+    def _eval_candidate(tx_g, ty_g, cand_rot):
+        cand_term = {
+            "kind": kind,
+            "name": name,
+            "position": (int(tx_g * G), int(ty_g * G)),
+            "rotation": cand_rot,
+        }
         tb = terminal_bbox(cand_term, (px, py))
-        stub_seg = segment_bbox((px, py), (tx, ty), 0.20)
+        segs = [segment_bbox(a, b, 0.20) for a, b in _stub_wire_segments((px, py), (tx_g, ty_g))]
 
         wire_pierces_body = any(
-            rect_intersects(stub_seg, bb, 0.10)
+            rect_intersects(seg, bb, 0.10)
+            for seg in segs
             for other_ref, bb in body_boxes.items()
             if other_ref != ref
         )
         if wire_pierces_body:
-            break
+            return ("pierce", tb, segs)
 
         hit_body = any(rect_intersects(tb, bb, 0.35) for bb in body_boxes.values())
         hit_term = any(rect_intersects(tb, ob, 0.35) for _, _, ob in placed_terms)
         hit_wire = any(rect_intersects(tb, wb, 0.25) for wb in stub_wires)
+        stub_hits_old_term = any(
+            rect_intersects(seg, ob, 0.15) for seg in segs for _, _, ob in placed_terms
+        )
         if not hit_body and not hit_term:
-            if not hit_wire:
-                chosen_pos = (int(tx * G), int(ty * G))
-                chosen_box = tb
+            if not hit_wire and not stub_hits_old_term:
+                return ("clean", tb, segs)
+            return ("fallback", tb, segs)
+        return ("blocked", tb, segs)
+
+    def _try_collinear():
+        nonlocal chosen_pos, chosen_box, chosen_rot, chosen_segs
+        nonlocal fallback_pos, fallback_box, fallback_rot, fallback_segs
+        for step in range(min_stub, max_stub, 1):
+            tx = round(px + dx * step)
+            ty = round(py + dy * step)
+            if kind == "power" and dy == 0:
+                ty = round(py + 2)
+            if kind == "ground" and dy == 0:
+                ty = round(py - 2)
+            status, tb, segs = _eval_candidate(tx, ty, term_rot)
+            if status == "pierce":
                 break
-            if fallback_pos is None:
+            if status == "clean":
+                chosen_pos = (int(tx * G), int(ty * G))
+                chosen_box, chosen_rot, chosen_segs = tb, term_rot, segs
+                break
+            if status == "fallback" and fallback_pos is None:
                 fallback_pos = (int(tx * G), int(ty * G))
-                fallback_box = tb
+                fallback_box, fallback_rot, fallback_segs = tb, term_rot, segs
+
+    def _try_vertical_fanout():
+        nonlocal chosen_pos, chosen_box, chosen_rot, chosen_segs
+        mid_x = (x1 + x2) / 2.0
+        lat_dirs = (-1, 1) if px < mid_x else (1, -1)
+        for step in range(2, max_stub + 6, 1):
+            ty = round(py + dy * step)
+            for extra in (2, 4, 6, 8, 10):
+                for lat_dir in lat_dirs:
+                    tx = (math.floor(x1) - extra) if lat_dir == -1 else (math.ceil(x2) + extra)
+                    cand_rot = term_rot if kind in ("power", "ground") else (0 if lat_dir == -1 else 180)
+                    status, tb, segs = _eval_candidate(tx, ty, cand_rot)
+                    if status == "clean":
+                        chosen_pos = (int(tx * G), int(ty * G))
+                        chosen_box, chosen_rot, chosen_segs = tb, cand_rot, segs
+                        return
+
+    if dense_vertical_row:
+        _try_vertical_fanout()
+        if chosen_pos is None:
+            _try_collinear()
+    else:
+        _try_collinear()
+        if chosen_pos is None and dx == 0:
+            _try_vertical_fanout()
 
     if chosen_pos is None and fallback_pos is not None:
-        chosen_pos, chosen_box = fallback_pos, fallback_box
+        chosen_pos, chosen_box, chosen_rot, chosen_segs = (
+            fallback_pos,
+            fallback_box,
+            fallback_rot,
+            fallback_segs,
+        )
     if chosen_pos is None:
         tx, ty = round(px + dx * min_stub), round(py + dy * min_stub)
         chosen_pos = (int(tx * G), int(ty * G))
-        chosen_box = terminal_bbox({"kind": kind, "name": name, "position": chosen_pos}, (px, py))
+        chosen_box = terminal_bbox(
+            {"kind": kind, "name": name, "position": chosen_pos, "rotation": term_rot},
+            (px, py),
+        )
+        chosen_rot = term_rot
+        chosen_segs = [segment_bbox(a, b, 0.25) for a, b in _stub_wire_segments((px, py), (tx, ty))]
 
-    tid = c.add_terminal(kind, name, pin_ref, position=chosen_pos, rotation=term_rot)
+    tid = c.add_terminal(kind, name, pin_ref, position=chosen_pos, rotation=chosen_rot)
     placed_terms.append((tid, name, chosen_box))
-    stub_wires.append(segment_bbox((px, py), (chosen_pos[0] / G, chosen_pos[1] / G), 0.25))
+    for seg in chosen_segs:
+        stub_wires.append(seg)
     return tid
 
 
@@ -468,7 +620,8 @@ def auto_place_all_labels(c: Circuit, title_block_y: float = -24.0):
             obstacles.append(("terminal", term["id"], tb))
             if p_xy and term.get("position"):
                 t_xy = (term["position"][0] / G, term["position"][1] / G)
-                obstacles.append(("wire", term["id"], segment_bbox(p_xy, t_xy, 0.25)))
+                for a, b in _stub_wire_segments(p_xy, t_xy):
+                    obstacles.append(("wire", term["id"], segment_bbox(a, b, 0.25)))
 
     placed_labels = []
     for comp in comps:
@@ -500,7 +653,8 @@ def auto_place_all_labels(c: Circuit, title_block_y: float = -24.0):
             ty_val = math.ceil(y2 + dist)
             candidates.append(("top", (tx, ty_val + 2), (tx, ty_val)))
             candidates.append(("top", (math.ceil(x2 + 1.0), ty_val + 2), (math.ceil(x2 + 1.0), ty_val)))
-            candidates.append(("top", (math.floor(x1 - max_w - 1.0), ty_val + 2), (math.floor(x1 - max_w - 1.0), ty_val)))
+            lx_top = math.floor(x1 - max_w - 1.0)
+            candidates.append(("top", (lx_top, ty_val + 2), (lx_top, ty_val)))
             by_ref = math.floor(y1 - dist - 1.2)
             candidates.append(("bottom", (tx, by_ref), (tx, by_ref - 2)))
             rx = math.ceil(x2 + dist)
@@ -562,20 +716,41 @@ def auto_place_all_labels(c: Circuit, title_block_y: float = -24.0):
 
 
 # =============================================================================
-# 4. Full 4-Way Collision Auditor & Zero-Dependency SVG Preview Renderer
+# 4. 7-Way Collision Auditor & Zero-Dependency SVG Preview Renderer
 # =============================================================================
-def audit_overlaps(placed_labels, obstacles, term_boxes=None, body_boxes=None) -> List[str]:
-    collisions = []
+def audit_overlaps(
+    placed_labels,
+    obstacles,
+    term_boxes=None,
+    body_boxes=None,
+    sheet_bounds: Optional[Tuple[float, float, float, float]] = None,
+) -> List[str]:
+    """Run a 7-way geometric overlap & boundary audit:
+    1. Label vs obstacles (bodies, wires, stubs, terminals, title block)
+    2. Label vs label
+    3. Terminal vs terminal
+    4. Terminal vs component body (strict 0.0 margin, no intrusion allowed)
+    5. Terminal vs other wires / neighbor stub wires
+    6. Component body vs component body
+    7. Optional sheet frame boundary check (when `sheet_bounds` is given)
+    """
+    collisions: List[str] = []
+
+    # 1) Label vs obstacles
     for ref, field, txt, lbox in placed_labels:
         for okind, owner, obox in obstacles:
             if rect_intersects(lbox, obox, 0.05):
                 collisions.append(f"Label {ref}.{field}('{txt}') overlaps {okind}:{owner}")
+
+    # 2) Label vs label
     for i in range(len(placed_labels)):
         for j in range(i + 1, len(placed_labels)):
             r1, f1, t1, b1 = placed_labels[i]
             r2, f2, t2, b2 = placed_labels[j]
             if rect_intersects(b1, b2, 0.05):
                 collisions.append(f"Label {r1}.{f1}('{t1}') overlaps Label {r2}.{f2}('{t2}')")
+
+    # 3) Terminal vs terminal
     if term_boxes:
         for i in range(len(term_boxes)):
             for j in range(i + 1, len(term_boxes)):
@@ -583,21 +758,74 @@ def audit_overlaps(placed_labels, obstacles, term_boxes=None, body_boxes=None) -
                 id2, n2, b2 = term_boxes[j]
                 if rect_intersects(b1, b2, 0.0):
                     collisions.append(f"Terminal {id1}('{n1}') overlaps Terminal {id2}('{n2}')")
+
+    # 4) Terminal vs body (strict 0.0 margin)
     if term_boxes and body_boxes:
         for tid, tname, tb in term_boxes:
             for ref, bb in body_boxes.items():
-                if rect_intersects(tb, bb, -0.25):
+                if rect_intersects(tb, bb, 0.0):
                     collisions.append(f"Terminal {tid}('{tname}') overlaps Body {ref}")
+
+    # 5) Terminal vs other wires / neighbor stub wires
+    if term_boxes and obstacles:
+        wire_obstacles = [(owner, obox) for okind, owner, obox in obstacles if okind == "wire"]
+        for tid, tname, tb in term_boxes:
+            for owner, wbox in wire_obstacles:
+                if owner == tid:
+                    continue
+                if rect_intersects(tb, wbox, 0.0):
+                    collisions.append(f"Terminal {tid}('{tname}') overlaps Wire:{owner}")
+
+    # 6) Body vs body
+    if body_boxes:
+        body_items = list(body_boxes.items())
+        for i in range(len(body_items)):
+            for j in range(i + 1, len(body_items)):
+                r1, b1 = body_items[i]
+                r2, b2 = body_items[j]
+                if rect_intersects(b1, b2, 0.0):
+                    collisions.append(f"Body {r1} overlaps Body {r2}")
+
+    # 7) Optional sheet frame boundary check
+    if sheet_bounds is not None:
+        sx1, sy1, sx2, sy2 = sheet_bounds
+
+        def _check_bounds(kind_label: str, box):
+            if box[0] < sx1 or box[1] < sy1 or box[2] > sx2 or box[3] > sy2:
+                collisions.append(f"{kind_label} exceeds sheet bounds {sheet_bounds}")
+
+        if body_boxes:
+            for ref, bb in body_boxes.items():
+                _check_bounds(f"Body {ref}", bb)
+        if term_boxes:
+            for tid, tname, tb in term_boxes:
+                _check_bounds(f"Terminal {tid}('{tname}')", tb)
+        for ref, field, txt, lbox in placed_labels:
+            _check_bounds(f"Label {ref}.{field}('{txt}')", lbox)
+
     return collisions
 
 
-def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg: Path):
-    """Render a zero-dependency SVG bounding-box audit preview."""
+def render_audit_svg(
+    c: Circuit,
+    body_boxes,
+    term_boxes,
+    placed_labels,
+    out_svg: Path,
+    sheet_bounds: Optional[Tuple[float, float, float, float]] = None,
+):
+    """Render a zero-dependency, XML-escaped SVG audit preview including
+    component bodies, direct connections, terminal stub wires, terminals, and labels."""
     all_rects = (
         list(body_boxes.values())
         + [r for _, _, r in term_boxes]
         + [r for _, _, _, r in placed_labels]
     )
+    if sheet_bounds is not None:
+        all_rects.append(sheet_bounds)
+    if not all_rects:
+        raise ValueError("Cannot render audit SVG: no bodies, terminals, or labels provided.")
+
     min_x = min(r[0] for r in all_rects) - 6
     max_x = max(r[2] for r in all_rects) + 6
     min_y = min(r[1] for r in all_rects) - 6
@@ -606,15 +834,27 @@ def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg:
     w_px = (max_x - min_x) * scale
     h_px = (max_y - min_y) * scale
 
-    def sx(x): return (x - min_x) * scale
-    def sy(y): return (max_y - y) * scale
+    def sx(x):
+        return (x - min_x) * scale
+
+    def sy(y):
+        return (max_y - y) * scale
 
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w_px:.0f}" height="{h_px:.0f}" viewBox="0 0 {w_px:.0f} {h_px:.0f}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w_px:.0f}" height="{h_px:.0f}" '
+        f'viewBox="0 0 {w_px:.0f} {h_px:.0f}">',
         '<rect width="100%" height="100%" fill="#FAFBF7"/>',
         '<text x="16" y="24" font-family="Consolas,monospace" font-size="14" font-weight="bold" fill="#1E293B">'
-        'Proteus 8 Zero-Overlap Auto-Layout Audit (Blue=Body, Purple=Terminal, Dashed=Auto Labels)</text>',
+        'Proteus 8 Clean-Label Audit (Blue=Body, Green=Wires+Stubs, Purple=Terminal, Dashed=Auto Labels)</text>',
     ]
+
+    if sheet_bounds is not None:
+        bx1, by1, bx2, by2 = sheet_bounds
+        lines.append(
+            f'<rect x="{sx(bx1):.1f}" y="{sy(by2):.1f}" '
+            f'width="{(bx2 - bx1) * scale:.1f}" height="{(by2 - by1) * scale:.1f}" '
+            'fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="6,4"/>'
+        )
 
     for ref, (x1, y1, x2, y2) in body_boxes.items():
         rx, ry = sx(x1), sy(y2)
@@ -625,13 +865,16 @@ def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg:
         )
         lines.append(
             f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 4:.1f}" text-anchor="middle" '
-            f'font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">{ref}</text>'
+            f'font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">'
+            f'{html.escape(str(ref))}</text>'
         )
 
     pin_pos = {}
     for comp in c.components():
         for p in c.pins(comp["ref"]):
             pin_pos[(comp["ref"], p["name"])] = (p["position"][0] / G, p["position"][1] / G)
+
+    # Direct connections
     for conn in c.connections():
         pts = conn.get("points")
         if pts and len(pts) >= 2:
@@ -646,6 +889,20 @@ def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg:
                     'stroke="#15803D" stroke-width="1.5"/>'
                 )
 
+    # Terminal stub wires (pin -> terminal anchor, orthogonal segments)
+    for term in c.terminals():
+        p_ref = term.get("pin")
+        p_xy = pin_pos.get(tuple(p_ref)) if p_ref else None
+        t_pos = term.get("position")
+        if p_xy and t_pos:
+            t_xy = (t_pos[0] / G, t_pos[1] / G)
+            for a, b in _stub_wire_segments(p_xy, t_xy):
+                lines.append(
+                    f'<line x1="{sx(a[0]):.1f}" y1="{sy(a[1]):.1f}" '
+                    f'x2="{sx(b[0]):.1f}" y2="{sy(b[1]):.1f}" '
+                    'stroke="#16A34A" stroke-width="1.3"/>'
+                )
+
     for tid, tname, (x1, y1, x2, y2) in term_boxes:
         rx, ry = sx(x1), sy(y2)
         rw, rh = (x2 - x1) * scale, (y2 - y1) * scale
@@ -655,7 +912,8 @@ def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg:
         )
         lines.append(
             f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 3:.1f}" text-anchor="middle" '
-            f'font-family="Consolas,monospace" font-size="8" fill="#5B21B6">{tname}</text>'
+            f'font-family="Consolas,monospace" font-size="8" fill="#5B21B6">'
+            f'{html.escape(str(tname))}</text>'
         )
 
     for ref, field, txt, (x1, y1, x2, y2) in placed_labels:
@@ -668,7 +926,7 @@ def render_audit_svg(c: Circuit, body_boxes, term_boxes, placed_labels, out_svg:
         )
         lines.append(
             f'<text x="{rx + 2:.1f}" y="{ry + rh/2 + 3:.1f}" font-family="Consolas,monospace" '
-            f'font-size="9" font-weight="bold" fill="{color}">{txt}</text>'
+            f'font-size="9" font-weight="bold" fill="{color}">{html.escape(str(txt))}</text>'
         )
 
     lines.append("</svg>")

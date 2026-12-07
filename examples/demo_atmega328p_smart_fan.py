@@ -10,14 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from proteus_automatic_api import Circuit
+
 from proteus_clean_layout import (
     G,
+    add_clean_terminal,
+    audit_overlaps,
+    auto_place_all_labels,
+    component_world_bbox,
     find_proteus_paths,
     patch_proteus_api,
-    component_world_bbox,
-    add_clean_terminal,
-    auto_place_all_labels,
-    audit_overlaps,
     render_audit_svg,
 )
 
