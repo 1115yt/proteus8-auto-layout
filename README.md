@@ -1,8 +1,32 @@
 # proteus8-auto-layout
 
-**基于 `proteus-automatic-api` 与 `.DSN` 二进制几何解析的 Proteus 8（`.pdsprj`）零重叠原理图自动生成引擎。**
+**专为「结合 AI 一键生成 Proteus 8 仿真原理图」打造的零重叠自动布局与排版引擎**（基于 `proteus-automatic-api` 与 `.DSN` 二进制几何解析）。
 
-> **推荐结合 AI 编程助手（如 Antigravity、Cursor、Claude Code、Codex 等）使用**：无需手写繁琐坐标，只需把本项目提供给 AI 并描述你的电路需求（或直接把单片机代码/引脚表交给 AI），即可让 AI 调用本引擎**一键生成布局整洁、零重叠、可直接打开运行的 Proteus 8 仿真文件（`.pdsprj`）**，并通过内置的碰撞审计与 SVG 预览自动验错。
+> **核心定位**：把你的电路需求、引脚表或单片机代码交给 AI（如 Antigravity、Cursor、Claude Code、Codex 等），让 AI 调用本引擎，**一键生成布局整洁、0 重叠、无需手工微调、可直接用 Proteus 8 打开运行的 `.pdsprj` 仿真文件**。
+
+---
+
+## 项目简介：市面上有没有类似项目？我们能做到什么？
+
+### 1. 市面上现有的方案与局限
+Proteus 官方长期未开放面向脚本的原理图绘制 API，目前市面上/开源社区主要有两类方案：
+- **传统 UI 自动化 / Computer Use（如 PyAutoGUI、键鼠宏）**：通过模拟鼠标点击和拖拽画图，极易受屏幕分辨率、缩放比例、中文/英文界面差异影响，速度慢且极不稳定。
+- **底层二进制读写库（如开源的 `proteus-automatic-api` / `proteus-skills`）**：近期社区已经打通了用 Python 直接读写 `.pdsprj` 文件并驱动 AI 建图的能力，解决了**“能不能用代码生成 `.pdsprj`”**的问题。但在实际生成中等复杂度单片机电路（如 10~20+ 器件、多引脚 MCU）时，直接调用底层库仍面临**“能生成但图纸凌乱不可用”**的痛点：部分版本器件库导入报错、网络标号压线、位号撞入芯片本体、引线穿透芯片、盲生图无法提前发现排版错误。
+
+### 2. 我们的项目可以做到什么？
+`proteus8-auto-layout` 并非重复造轮子，而是构建在 `proteus-automatic-api` 之上的**工程级零重叠布局与防碰撞排版引擎**，补齐从“能出图”到**“AI 一键直出交付级清晰原理图”**的最后一公里：
+
+| 对比维度 | 传统键鼠自动化 | 直接使用底层 API | **本项目 (`proteus8-auto-layout`)** |
+| :--- | :--- | :--- | :--- |
+| 生成方式 | 模拟鼠标拖拽（易出错） | Python 二进制读写 `.pdsprj` | Python 二进制读写 `.pdsprj`（**无 GUI 依赖**） |
+| 结合 AI 一键出图 | 极难稳定 | 可生成，但排版常混乱 | **专为 AI 封装，一键直出整洁仿真文件** |
+| 芯片真实外框识别 | 无 | 粗略估算，位号常撞进芯片 | **解析 `.DSN` 符号二进制图形块，精确避障** |
+| 网络标号与引线质量 | 依赖人工调整 | 左向标号压线、引线易穿芯片 | **动态对齐 + 防穿芯硬约束 + 紧凑错列** |
+| 电源/地符号朝向 | 手动旋转 | 水平引脚处易横放重叠 | **自动扶正，零重叠** |
+| 出图前自动验错 | 无（只能打开肉眼看） | 无 | **内置 4 维几何碰撞审计（`Collisions = 0`）+ SVG 矢量预览** |
+| Proteus 安装路径适配 | 固定窗口 | 需手动配置路径 | **自动探测官方版 / 便携版路径 + 版本补丁兼容** |
+
+---
 
 ### 我们通过什么来生图？
 本项目**不依赖模拟鼠标点击或 UI 自动化**，而是基于 Python 库 `proteus-automatic-api`，**直接读取本地 Proteus 8 器件库（`DATA/LIBRARY`）并以底层二进制方式读写 `.pdsprj` 工程内的 `.DSN` 原理图结构**——通过纯 Python 脚本一键完成器件导入、隐藏电源网绑定、网络标号/直连布线与属性配置，直接产出可在 Proteus 8.13 中打开并运行的原生原理图文件。
@@ -60,6 +84,7 @@ proteus8-auto-layout/
 ├── docs/
 │   ├── STM32_Proteus8_Pitfalls.md        # Proteus 8.13 + STM32F103C8 实战 7 大避坑法则
 │   └── images/                           # 原理对比图与 0 碰撞矢量审计预览图
+├── pyproject.toml
 ├── requirements.txt
 └── LICENSE
 ```
@@ -142,6 +167,9 @@ c.save("output.pdsprj", overwrite=True)
 
 ## 附：Proteus 8.13 + STM32 仿真避坑指南
 如果你同时在做 STM32F103C8 + Proteus 8.13 联合仿真，强烈推荐阅读 [docs/STM32_Proteus8_Pitfalls.md](docs/STM32_Proteus8_Pitfalls.md)（涵盖 `microlib HardFault`、`CLZ(0)` 指令 Bug、`TIM1` 满占空比掉速、编码器 EXTI 替代、DS18B20 CRC-8 抗干扰等实战解法）。
+
+## 致谢（Acknowledgements）
+- 特别感谢开源项目 [**`proteus-automatic-api`**](https://github.com/kudoumakoto6523-design/Proteus_automatic_package) 与 [**`proteus-skills`**](https://github.com/kudoumakoto6523-design/proteus-skills) 的作者及贡献者：他们率先打通了 Python 直接读写 Proteus 8 二进制 `.pdsprj` 工程并结合 AI 自动建图的底层链路。本项目站在其基础之上，专注于补齐复杂原理图的自动防重叠布局、精准 `.DSN` 几何避障与可视化碰撞审计能力。
 
 ## License
 MIT
