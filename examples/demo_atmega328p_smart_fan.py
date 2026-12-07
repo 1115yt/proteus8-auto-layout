@@ -63,7 +63,7 @@ def main():
     c.add("L293D", "U2", "L293D", 32 * G, -13 * G)
     c.add("DS18B20", "U3", "DS18B20", -38 * G, 26 * G)
     c.add("RES", "R2", "4.7k", -38 * G, 15 * G)
-    c.add("POT-HG", "RV1", "10k", -38 * G, 2 * G)
+    c.add("POT-HG", "RV1", "10k", -42 * G, 1 * G)
     c.add("BUTTON", "S1", "MODE", -38 * G, -10 * G)
     c.add("BUTTON", "S2", "TEST", -38 * G, -18 * G)
     c.add("BUZZER", "LS1", "BUZZER", -22 * G, -16 * G)
@@ -133,9 +133,9 @@ def main():
     term("power", "+5V", "R2.1", prefer_dir=(0, 1), min_stub=2)
     term("label", "DS_DQ", "R2.2", prefer_dir=(1, 0), min_stub=3)
 
-    term("power", "+5V", "RV1.1", prefer_dir=(0, 1), min_stub=3)
-    term("label", "POT_ADC", "RV1.2", prefer_dir=(1, 0), min_stub=3)
-    term("ground", "GND", "RV1.3", prefer_dir=(0, -1), min_stub=3)
+    term("power", "+5V", "RV1.2", prefer_dir=(0, 1), min_stub=2)
+    term("label", "POT_ADC", "RV1.3", prefer_dir=(1, 0), min_stub=3)
+    term("ground", "GND", "RV1.1", prefer_dir=(0, -1), min_stub=2)
 
     term("label", "BTN_MODE", "S1.1", prefer_dir=(-1, 0), min_stub=3)
     term("ground", "GND", "S1.2", prefer_dir=(1, 0), min_stub=3)

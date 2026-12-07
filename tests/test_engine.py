@@ -13,6 +13,7 @@ from proteus_clean_layout.engine import (
     G,
     _stub_wire_segments,
     audit_overlaps,
+    decode_component_rotation,
     rect_intersects,
     render_audit_svg,
     terminal_bbox,
@@ -48,6 +49,13 @@ def test_transform_pt_rotations_and_mirrors():
     assert transform_pt(3, 1, 270) == (1, -3)
     assert transform_pt(3, 1, 0, mirror_x=True) == (-3, 1)
     assert transform_pt(3, 1, 0, mirror_y=True) == (3, -1)
+
+
+def test_decode_component_rotation_handles_uint16_decidegrees():
+    assert decode_component_rotation({"rotation_raw": 64636}) == 270  # -90 deg (vertical RES)
+    assert decode_component_rotation({"rotation_raw": 900}) == 90
+    assert decode_component_rotation({"rotation_raw": 0}) == 0
+    assert decode_component_rotation({"rotation": 180}) == 180
 
 
 def test_stub_wire_segments_collinear_and_orthogonal():

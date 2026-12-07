@@ -314,20 +314,37 @@ def extract_symbol_local_bbox_grids(dsn: bytes, device: str):
         xmin, xmax = min(xmin, -1.6), max(xmax, 1.6)
         ymin, ymax = min(ymin, -2.0), max(ymax, 2.0)
     elif "BUTTON" in dev_up:
-        xmin, xmax = min(xmin, -2.6), max(xmax, 2.6)
+        xmin, xmax = min(xmin, -2.5), max(xmax, 2.5)
         ymin, ymax = min(ymin, -1.0), max(ymax, 1.4)
     elif not found_rect:
-        xmin -= 0.8
-        xmax += 0.8
-        ymin -= 0.8
-        ymax += 0.8
+        # Pins already define the exact outer extent along pin axes; only pad a
+        # degenerate axis (e.g. 2-pin passive components with zero thickness).
+        if xmax - xmin < 0.8:
+            xmin -= 0.4
+            xmax += 0.4
+        if ymax - ymin < 0.8:
+            ymin -= 0.4
+            ymax += 0.4
 
     return (xmin, ymin, xmax, ymax)
 
 
+def decode_component_rotation(comp: dict) -> int:
+    """Decode component rotation in degrees (0/90/180/270) from Proteus `rotation_raw`
+    (unsigned 16-bit signed decidegrees, e.g. 64636 == -900 == 270 deg) or `rotation`."""
+    raw = comp.get("rotation_raw")
+    if raw is not None:
+        signed = raw - 65536 if raw >= 32768 else raw
+        return (round(signed / 10.0)) % 360
+    rot = comp.get("rotation", 0) or 0
+    if rot in (900, 1800, 2700, -900, -1800, -2700):
+        rot = rot // 10
+    return rot % 360
+
+
 def component_world_bbox(c: Circuit, comp: dict):
     lx1, ly1, lx2, ly2 = extract_symbol_local_bbox_grids(c._dsn, comp["device"])
-    rot = comp.get("rotation", 0)
+    rot = decode_component_rotation(comp)
     mx = comp.get("mirror_x", False)
     my = comp.get("mirror_y", False)
     corners = [
@@ -340,6 +357,9 @@ def component_world_bbox(c: Circuit, comp: dict):
     cy = comp["position"]["y"] / G
     xs = [cx + p[0] for p in corners]
     ys = [cy + p[1] for p in corners]
+    for p in c.pins(comp["ref"]):
+        xs.append(p["position"][0] / G)
+        ys.append(p["position"][1] / G)
     return (min(xs), min(ys), max(xs), max(ys))
 
 
@@ -352,14 +372,17 @@ def text_bbox(anchor_x, anchor_y, text: str, halign="left", char_w=CHAR_W_G, cha
     return (anchor_x, anchor_y - 0.15, anchor_x + w, anchor_y + char_h)
 
 
-def _stub_wire_segments(p_xy, t_xy):
-    """Return 1 or 2 orthogonal grid segments connecting pin `p_xy` to terminal `t_xy`."""
+def _stub_wire_segments(p_xy, t_xy, pin_dir=None):
+    """Return 1 or 2 orthogonal grid segments connecting pin `p_xy` to terminal `t_xy`.
+    Uses `pin_dir` (outward pin direction) so L-bends always leave the component outward first."""
     px, py = p_xy
     tx, ty = t_xy
     if abs(px - tx) < 1e-6 or abs(py - ty) < 1e-6:
         return [(p_xy, t_xy)]
-    # Orthogonal L-bend (vertical-first, matching Proteus vertical pin fan-out)
-    knee = (px, ty)
+    if pin_dir is not None and abs(pin_dir[0]) > abs(pin_dir[1]):
+        knee = (tx, py)  # horizontal-first (leaves horizontal pin outward)
+    else:
+        knee = (px, ty)  # vertical-first (leaves vertical pin outward)
     return [(p_xy, knee), (knee, t_xy)]
 
 
@@ -430,9 +453,11 @@ def add_clean_terminal(
     ref, pname = pin_ref.split(".", 1)
     comp_pins = c.pins(ref)
     pin_xy = None
+    pin_dir = None
     for p in comp_pins:
         if p["name"] == pname:
             pin_xy = (p["position"][0] / G, p["position"][1] / G)
+            pin_dir = p.get("direction")
             break
     if pin_xy is None:
         raise KeyError(pin_ref)
@@ -490,7 +515,10 @@ def add_clean_terminal(
             "rotation": cand_rot,
         }
         tb = terminal_bbox(cand_term, (px, py))
-        segs = [segment_bbox(a, b, 0.20) for a, b in _stub_wire_segments((px, py), (tx_g, ty_g))]
+        segs = [
+            segment_bbox(a, b, 0.20)
+            for a, b in _stub_wire_segments((px, py), (tx_g, ty_g), pin_dir)
+        ]
 
         wire_pierces_body = any(
             rect_intersects(seg, bb, 0.10)
@@ -574,7 +602,10 @@ def add_clean_terminal(
             (px, py),
         )
         chosen_rot = term_rot
-        chosen_segs = [segment_bbox(a, b, 0.25) for a, b in _stub_wire_segments((px, py), (tx, ty))]
+        chosen_segs = [
+            segment_bbox(a, b, 0.25)
+            for a, b in _stub_wire_segments((px, py), (tx, ty), pin_dir)
+        ]
 
     tid = c.add_terminal(kind, name, pin_ref, position=chosen_pos, rotation=chosen_rot)
     placed_terms.append((tid, name, chosen_box))
@@ -587,10 +618,12 @@ def auto_place_all_labels(c: Circuit, title_block_y: float = -24.0):
     """Automatically compute collision-free label_offsets for EVERY component."""
     comps = c.components()
     pin_pos = {}
+    pin_dirs = {}
     for comp in comps:
         ref = comp["ref"]
         for p in c.pins(ref):
             pin_pos[(ref, p["name"])] = (p["position"][0] / G, p["position"][1] / G)
+            pin_dirs[(ref, p["name"])] = p.get("direction")
 
     body_boxes = {}
     obstacles = [
@@ -624,7 +657,8 @@ def auto_place_all_labels(c: Circuit, title_block_y: float = -24.0):
             obstacles.append(("terminal", term["id"], tb))
             if p_xy and term.get("position"):
                 t_xy = (term["position"][0] / G, term["position"][1] / G)
-                for a, b in _stub_wire_segments(p_xy, t_xy):
+                p_dir = pin_dirs.get(tuple(p_ref)) if p_ref else None
+                for a, b in _stub_wire_segments(p_xy, t_xy, p_dir):
                     obstacles.append(("wire", term["id"], segment_bbox(a, b, 0.25)))
 
     placed_labels = []
@@ -860,25 +894,14 @@ def render_audit_svg(
             'fill="none" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="6,4"/>'
         )
 
-    for ref, (x1, y1, x2, y2) in body_boxes.items():
-        rx, ry = sx(x1), sy(y2)
-        rw, rh = (x2 - x1) * scale, (y2 - y1) * scale
-        lines.append(
-            f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" '
-            'fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>'
-        )
-        lines.append(
-            f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 4:.1f}" text-anchor="middle" '
-            f'font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">'
-            f'{html.escape(str(ref))}</text>'
-        )
-
     pin_pos = {}
+    pin_dirs = {}
     for comp in c.components():
         for p in c.pins(comp["ref"]):
             pin_pos[(comp["ref"], p["name"])] = (p["position"][0] / G, p["position"][1] / G)
+            pin_dirs[(comp["ref"], p["name"])] = p.get("direction")
 
-    # Direct connections
+    # Direct connections (drawn beneath component bodies so pin origins sit cleanly at edges)
     for conn in c.connections():
         pts = conn.get("points")
         if pts and len(pts) >= 2:
@@ -897,15 +920,30 @@ def render_audit_svg(
     for term in c.terminals():
         p_ref = term.get("pin")
         p_xy = pin_pos.get(tuple(p_ref)) if p_ref else None
+        p_dir = pin_dirs.get(tuple(p_ref)) if p_ref else None
         t_pos = term.get("position")
         if p_xy and t_pos:
             t_xy = (t_pos[0] / G, t_pos[1] / G)
-            for a, b in _stub_wire_segments(p_xy, t_xy):
+            for a, b in _stub_wire_segments(p_xy, t_xy, p_dir):
                 lines.append(
                     f'<line x1="{sx(a[0]):.1f}" y1="{sy(a[1]):.1f}" '
                     f'x2="{sx(b[0]):.1f}" y2="{sy(b[1]):.1f}" '
                     'stroke="#16A34A" stroke-width="1.3"/>'
                 )
+
+    # Component bodies drawn cleanly on top of wire endpoints
+    for ref, (x1, y1, x2, y2) in body_boxes.items():
+        rx, ry = sx(x1), sy(y2)
+        rw, rh = (x2 - x1) * scale, (y2 - y1) * scale
+        lines.append(
+            f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" '
+            'fill="#DBEAFE" fill-opacity="0.95" stroke="#2563EB" stroke-width="1.5"/>'
+        )
+        lines.append(
+            f'<text x="{rx + rw/2:.1f}" y="{ry + rh/2 + 4:.1f}" text-anchor="middle" '
+            f'font-family="Consolas,monospace" font-size="10" font-weight="bold" fill="#1E3A8A">'
+            f'{html.escape(str(ref))}</text>'
+        )
 
     for tid, tname, (x1, y1, x2, y2) in term_boxes:
         rx, ry = sx(x1), sy(y2)
