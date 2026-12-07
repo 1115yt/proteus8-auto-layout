@@ -20,6 +20,8 @@ Core features:
    bodies, connections, terminal stub wires, terminals, and auto-placed labels.
 """
 
+from __future__ import annotations
+
 import html
 import inspect
 import math
@@ -28,12 +30,14 @@ import string
 import struct
 from collections import OrderedDict
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 
 import component_codec
 import device_library
 import net_objects
-from proteus_automatic_api import Circuit
+
+if TYPE_CHECKING:
+    from proteus_automatic_api import Circuit
 
 G = 254000       # 1 Proteus grid = 100 mil = 2.54 mm
 CHAR_W_G = 0.68  # Conservative width per ASCII char in Proteus Default Font (grids)
